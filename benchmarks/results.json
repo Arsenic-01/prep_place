@@ -1,0 +1,266 @@
+{
+  "generatedAt": "2026-12-19T00:00:00.000Z",
+  "trialsPerBudget": 3,
+  "studentsPerTrial": 100,
+  "jobsPerTrial": 40,
+  "skillsPerTrial": 16,
+  "budgetComparison": [
+    {
+      "budgetHours": 10,
+      "algorithm": "Random",
+      "meanEligibilityGain": 0.16,
+      "sdEligibilityGain": 0.08,
+      "ci95EligibilityGain": 0.091,
+      "meanLearningEfficiency": 0.024,
+      "studentCoveragePct": 12,
+      "opportunityRecoveryRatePct": 10.967,
+      "avgExecutionTimeMs": 51.659
+    },
+    {
+      "budgetHours": 10,
+      "algorithm": "Most Frequent Skills",
+      "meanEligibilityGain": 0.383,
+      "sdEligibilityGain": 0.081,
+      "ci95EligibilityGain": 0.091,
+      "meanLearningEfficiency": 0.058,
+      "studentCoveragePct": 23,
+      "opportunityRecoveryRatePct": 20.866,
+      "avgExecutionTimeMs": 49.01
+    },
+    {
+      "budgetHours": 10,
+      "algorithm": "TF-IDF Similarity",
+      "meanEligibilityGain": 0.343,
+      "sdEligibilityGain": 0.059,
+      "ci95EligibilityGain": 0.066,
+      "meanLearningEfficiency": 0.053,
+      "studentCoveragePct": 20.667,
+      "opportunityRecoveryRatePct": 18.735,
+      "avgExecutionTimeMs": 43.283
+    },
+    {
+      "budgetHours": 10,
+      "algorithm": "Greedy Weighted Set Cover",
+      "meanEligibilityGain": 0.31,
+      "sdEligibilityGain": 0.141,
+      "ci95EligibilityGain": 0.16,
+      "meanLearningEfficiency": 0.049,
+      "studentCoveragePct": 21.333,
+      "opportunityRecoveryRatePct": 19.802,
+      "avgExecutionTimeMs": 45.438
+    },
+    {
+      "budgetHours": 10,
+      "algorithm": "Proposed Constraint-Aware",
+      "meanEligibilityGain": 0.98,
+      "sdEligibilityGain": 0.026,
+      "ci95EligibilityGain": 0.03,
+      "meanLearningEfficiency": 0.232,
+      "studentCoveragePct": 51,
+      "opportunityRecoveryRatePct": 49.119,
+      "avgExecutionTimeMs": 32.407
+    },
+    {
+      "budgetHours": 20,
+      "algorithm": "Random",
+      "meanEligibilityGain": 0.57,
+      "sdEligibilityGain": 0.19,
+      "ci95EligibilityGain": 0.215,
+      "meanLearningEfficiency": 0.043,
+      "studentCoveragePct": 30.667,
+      "opportunityRecoveryRatePct": 27.572,
+      "avgExecutionTimeMs": 44.619
+    },
+    {
+      "budgetHours": 20,
+      "algorithm": "Most Frequent Skills",
+      "meanEligibilityGain": 0.94,
+      "sdEligibilityGain": 0.044,
+      "ci95EligibilityGain": 0.049,
+      "meanLearningEfficiency": 0.072,
+      "studentCoveragePct": 40,
+      "opportunityRecoveryRatePct": 37.58,
+      "avgExecutionTimeMs": 41.853
+    },
+    {
+      "budgetHours": 20,
+      "algorithm": "TF-IDF Similarity",
+      "meanEligibilityGain": 0.877,
+      "sdEligibilityGain": 0.084,
+      "ci95EligibilityGain": 0.095,
+      "meanLearningEfficiency": 0.067,
+      "studentCoveragePct": 38,
+      "opportunityRecoveryRatePct": 35.429,
+      "avgExecutionTimeMs": 40.859
+    },
+    {
+      "budgetHours": 20,
+      "algorithm": "Greedy Weighted Set Cover",
+      "meanEligibilityGain": 0.953,
+      "sdEligibilityGain": 0.068,
+      "ci95EligibilityGain": 0.077,
+      "meanLearningEfficiency": 0.073,
+      "studentCoveragePct": 42.333,
+      "opportunityRecoveryRatePct": 39.386,
+      "avgExecutionTimeMs": 39.771
+    },
+    {
+      "budgetHours": 20,
+      "algorithm": "Proposed Constraint-Aware",
+      "meanEligibilityGain": 2.363,
+      "sdEligibilityGain": 0.64,
+      "ci95EligibilityGain": 0.724,
+      "meanLearningEfficiency": 0.212,
+      "studentCoveragePct": 69,
+      "opportunityRecoveryRatePct": 66.917,
+      "avgExecutionTimeMs": 26.697
+    },
+    {
+      "budgetHours": 40,
+      "algorithm": "Random",
+      "meanEligibilityGain": 1.313,
+      "sdEligibilityGain": 0.296,
+      "ci95EligibilityGain": 0.335,
+      "meanLearningEfficiency": 0.051,
+      "studentCoveragePct": 53.333,
+      "opportunityRecoveryRatePct": 52.319,
+      "avgExecutionTimeMs": 46.638
+    },
+    {
+      "budgetHours": 40,
+      "algorithm": "Most Frequent Skills",
+      "meanEligibilityGain": 2.663,
+      "sdEligibilityGain": 0.857,
+      "ci95EligibilityGain": 0.969,
+      "meanLearningEfficiency": 0.105,
+      "studentCoveragePct": 67.333,
+      "opportunityRecoveryRatePct": 65.495,
+      "avgExecutionTimeMs": 48.062
+    },
+    {
+      "budgetHours": 40,
+      "algorithm": "TF-IDF Similarity",
+      "meanEligibilityGain": 2.853,
+      "sdEligibilityGain": 1.086,
+      "ci95EligibilityGain": 1.229,
+      "meanLearningEfficiency": 0.112,
+      "studentCoveragePct": 68.333,
+      "opportunityRecoveryRatePct": 66.566,
+      "avgExecutionTimeMs": 49.344
+    },
+    {
+      "budgetHours": 40,
+      "algorithm": "Greedy Weighted Set Cover",
+      "meanEligibilityGain": 3.037,
+      "sdEligibilityGain": 1.061,
+      "ci95EligibilityGain": 1.201,
+      "meanLearningEfficiency": 0.123,
+      "studentCoveragePct": 68.333,
+      "opportunityRecoveryRatePct": 66.551,
+      "avgExecutionTimeMs": 41.682
+    },
+    {
+      "budgetHours": 40,
+      "algorithm": "Proposed Constraint-Aware",
+      "meanEligibilityGain": 4.677,
+      "sdEligibilityGain": 0.705,
+      "ci95EligibilityGain": 0.798,
+      "meanLearningEfficiency": 0.198,
+      "studentCoveragePct": 70,
+      "opportunityRecoveryRatePct": 68.347,
+      "avgExecutionTimeMs": 41.234
+    },
+    {
+      "budgetHours": 60,
+      "algorithm": "Random",
+      "meanEligibilityGain": 1.42,
+      "sdEligibilityGain": 0.46,
+      "ci95EligibilityGain": 0.521,
+      "meanLearningEfficiency": 0.037,
+      "studentCoveragePct": 59.667,
+      "opportunityRecoveryRatePct": 58.603,
+      "avgExecutionTimeMs": 40.084
+    },
+    {
+      "budgetHours": 60,
+      "algorithm": "Most Frequent Skills",
+      "meanEligibilityGain": 2.417,
+      "sdEligibilityGain": 0.536,
+      "ci95EligibilityGain": 0.606,
+      "meanLearningEfficiency": 0.064,
+      "studentCoveragePct": 69.667,
+      "opportunityRecoveryRatePct": 67.864,
+      "avgExecutionTimeMs": 37.417
+    },
+    {
+      "budgetHours": 60,
+      "algorithm": "TF-IDF Similarity",
+      "meanEligibilityGain": 2.327,
+      "sdEligibilityGain": 0.479,
+      "ci95EligibilityGain": 0.542,
+      "meanLearningEfficiency": 0.061,
+      "studentCoveragePct": 68.333,
+      "opportunityRecoveryRatePct": 66.456,
+      "avgExecutionTimeMs": 41.2
+    },
+    {
+      "budgetHours": 60,
+      "algorithm": "Greedy Weighted Set Cover",
+      "meanEligibilityGain": 2.563,
+      "sdEligibilityGain": 0.817,
+      "ci95EligibilityGain": 0.925,
+      "meanLearningEfficiency": 0.069,
+      "studentCoveragePct": 69,
+      "opportunityRecoveryRatePct": 67.139,
+      "avgExecutionTimeMs": 46.073
+    },
+    {
+      "budgetHours": 60,
+      "algorithm": "Proposed Constraint-Aware",
+      "meanEligibilityGain": 5.283,
+      "sdEligibilityGain": 0.465,
+      "ci95EligibilityGain": 0.526,
+      "meanLearningEfficiency": 0.145,
+      "studentCoveragePct": 70,
+      "opportunityRecoveryRatePct": 68.215,
+      "avgExecutionTimeMs": 51.606
+    }
+  ],
+  "ablationStudy": [
+    {
+      "variant": "Full Proposed Model",
+      "meanEligibilityGain": 2.85,
+      "meanHoursUsed": 18.16,
+      "efficiency": 0.157,
+      "totalTimeMs": 42.91
+    },
+    {
+      "variant": "Without Synergy (Single-Skill Greedy)",
+      "meanEligibilityGain": 1.258,
+      "meanHoursUsed": 6.94,
+      "efficiency": 0.181,
+      "totalTimeMs": 37.01
+    },
+    {
+      "variant": "Without Deadlines",
+      "meanEligibilityGain": 2.858,
+      "meanHoursUsed": 18.16,
+      "efficiency": 0.157,
+      "totalTimeMs": 43.73
+    },
+    {
+      "variant": "Without Prerequisites",
+      "meanEligibilityGain": 2.908,
+      "meanHoursUsed": 18.63,
+      "efficiency": 0.156,
+      "totalTimeMs": 42.24
+    },
+    {
+      "variant": "Without Cost Tie-Break",
+      "meanEligibilityGain": 2.775,
+      "meanHoursUsed": 19.5,
+      "efficiency": 0.142,
+      "totalTimeMs": 43.52
+    }
+  ]
+}
