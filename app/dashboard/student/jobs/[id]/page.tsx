@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,13 +10,15 @@ import {
   Clock,
   ExternalLink,
   Layers,
-  PlayCircle,
   XCircle,
   Banknote,
 } from "lucide-react";
 
 import { getStudentJobDetail } from "@/actions/jobs.actions";
-import { searchYouTubeLecturesRealtime } from "@/lib/youtube-search";
+import {
+  JobYouTubeLectures,
+  JobYouTubeLecturesSkeleton,
+} from "@/components/student/job-youtube-lectures";
 import { ApplyJobButton } from "@/components/student/apply-job-button";
 import { WhatIfSimulator } from "@/components/student/what-if-simulator";
 import { Badge } from "@/components/ui/badge";
@@ -63,12 +66,6 @@ export default async function StudentJobDetailPage({
     eligibility.skillGaps[0]?.skillName ??
     requiredSkills[0]?.skillName ??
     `${job.title} interview`;
-
-  const recommendedLectures = await searchYouTubeLecturesRealtime(
-    focusTopic,
-    "interview preparation",
-    4,
-  );
 
   return (
     <div className="max-w-5xl mx-auto w-full flex flex-col gap-7 pb-12">
@@ -569,55 +566,9 @@ export default async function StudentJobDetailPage({
             </>
           )}
 
-          {recommendedLectures.length > 0 && (
-            <div className="space-y-3 pt-2">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-semibold flex items-center gap-1.5">
-                  <PlayCircle className="size-4 text-primary" />
-                  Recommended YouTube Lectures
-                </p>
-                <Link
-                  href="/dashboard/student/prep"
-                  className="text-xs font-medium text-primary hover:underline"
-                >
-                  Full Study Plan &rarr;
-                </Link>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {recommendedLectures.map((lec) => (
-                  <a
-                    key={lec.videoId}
-                    href={lec.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group rounded-xl border overflow-hidden hover:border-primary/40 transition-colors flex flex-col sm:flex-row gap-3 p-2.5"
-                  >
-                    <div className="relative sm:w-36 aspect-video rounded-lg overflow-hidden bg-muted shrink-0">
-                      <img
-                        src={lec.thumbnail}
-                        alt={lec.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                      {lec.duration && (
-                        <span className="absolute bottom-1 right-1 rounded bg-black/80 px-1 py-0.5 font-mono text-[10px] text-white">
-                          {lec.duration}
-                        </span>
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1 flex flex-col justify-between py-0.5">
-                      <p className="font-semibold text-xs leading-snug line-clamp-2 group-hover:text-primary transition-colors">
-                        {lec.title}
-                      </p>
-                      <p className="text-[11px] text-muted-foreground mt-1 truncate">
-                        {lec.channel} · {lec.viewsText}
-                      </p>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
+          <Suspense fallback={<JobYouTubeLecturesSkeleton />}>
+            <JobYouTubeLectures topic={focusTopic} />
+          </Suspense>
         </CardContent>
       </Card>
 

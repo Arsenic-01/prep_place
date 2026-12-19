@@ -144,6 +144,7 @@ export default async function StudentJobsPage() {
                     <div className="mt-auto">
                       <Link
                         href={`/dashboard/student/jobs/${j.id}`}
+                        prefetch={true}
                         className={cn(
                           buttonVariants(),
                           "w-full gap-1.5 rounded-lg",
@@ -221,6 +222,7 @@ export default async function StudentJobsPage() {
                     <div className="mt-auto">
                       <Link
                         href={`/dashboard/student/jobs/${j.id}`}
+                        prefetch={true}
                         className={cn(
                           buttonVariants({ variant: "outline" }),
                           "w-full rounded-lg",

@@ -56,24 +56,38 @@ async function getStudentAcceptedPackageCtc(
   return values.length > 0 ? Math.max(...values) : null;
 }
 
-export async function getStudentJobsCatalog() {
-  const { student: studentRecord } = await requireStudentContext();
-  if (!studentRecord) return null;
+async function fetchStudentJobsCatalogCached(
+  studentId: number,
+  studentRecord: NonNullable<Awaited<ReturnType<typeof requireStudentContext>>["student"]>,
+) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(
+    CACHE_TAGS.jobs,
+    CACHE_TAGS.companies,
+    CACHE_TAGS.branches,
+    CACHE_TAGS.skills,
+    CACHE_TAGS.students,
+    CACHE_TAGS.studentData(studentId),
+    CACHE_TAGS.applications,
+    CACHE_TAGS.offers,
+    CACHE_TAGS.policy,
+  );
 
   const [sSkills, sProjects, myApps, jobsRaw, allBranches, acceptedPackageCtc, policyInfo] =
     await Promise.all([
     db
       .select()
       .from(studentSkill)
-      .where(eq(studentSkill.studentId, studentRecord.id)),
+      .where(eq(studentSkill.studentId, studentId)),
     db
       .select({ id: project.id, title: project.title, description: project.description })
       .from(project)
-      .where(eq(project.studentId, studentRecord.id)),
+      .where(eq(project.studentId, studentId)),
     db
       .select()
       .from(application)
-      .where(eq(application.studentId, studentRecord.id)),
+      .where(eq(application.studentId, studentId)),
     db
       .select({
         id: job.id,
@@ -100,7 +114,7 @@ export async function getStudentJobsCatalog() {
       .where(eq(job.status, "published"))
       .orderBy(desc(job.publishedAt)),
     db.select().from(branch),
-    getStudentAcceptedPackageCtc(studentRecord.id),
+    getStudentAcceptedPackageCtc(studentId),
     getActivePlacementPolicy(),
   ]);
 
@@ -208,31 +222,35 @@ export async function getStudentJobsCatalog() {
   });
 }
 
-export async function getStudentJobDetail(jobId: number) {
+export async function getStudentJobsCatalog() {
   const { student: studentRecord } = await requireStudentContext();
   if (!studentRecord) return null;
+  return fetchStudentJobsCatalogCached(studentRecord.id, studentRecord);
+}
 
-  const jobRow = await db
-    .select({
-      id: job.id,
-      title: job.title,
-      description: job.description,
-      ctc: job.ctc,
-      deadline: job.deadline,
-      status: job.status,
-      companyName: company.name,
-      companyWebsite: company.website,
-      companyIndustry: company.industry,
-      companyDescription: company.description,
-    })
-    .from(job)
-    .innerJoin(company, eq(job.companyId, company.id))
-    .where(and(eq(job.id, jobId), eq(job.status, "published")))
-    .limit(1);
+async function fetchStudentJobDetailCached(
+  jobId: number,
+  studentId: number,
+  studentRecord: NonNullable<Awaited<ReturnType<typeof requireStudentContext>>["student"]>,
+) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(
+    CACHE_TAGS.job(jobId),
+    CACHE_TAGS.jobs,
+    CACHE_TAGS.companies,
+    CACHE_TAGS.branches,
+    CACHE_TAGS.skills,
+    CACHE_TAGS.students,
+    CACHE_TAGS.studentData(studentId),
+    CACHE_TAGS.applications,
+    CACHE_TAGS.offers,
+    CACHE_TAGS.policy,
+  );
 
-  if (!jobRow[0]) return null;
-
+  // Fire ALL job + student queries in a single parallel batch (eliminates sequential waterfall!)
   const [
+    jobRow,
     rulesRows,
     jobBranches,
     jobSkills,
@@ -244,6 +262,23 @@ export async function getStudentJobDetail(jobId: number) {
     acceptedPackageCtc,
     policyInfo,
   ] = await Promise.all([
+    db
+      .select({
+        id: job.id,
+        title: job.title,
+        description: job.description,
+        ctc: job.ctc,
+        deadline: job.deadline,
+        status: job.status,
+        companyName: company.name,
+        companyWebsite: company.website,
+        companyIndustry: company.industry,
+        companyDescription: company.description,
+      })
+      .from(job)
+      .innerJoin(company, eq(job.companyId, company.id))
+      .where(and(eq(job.id, jobId), eq(job.status, "published")))
+      .limit(1),
     db
       .select()
       .from(eligibilityRules)
@@ -271,15 +306,15 @@ export async function getStudentJobDetail(jobId: number) {
       })
       .from(studentSkill)
       .innerJoin(skill, eq(studentSkill.skillId, skill.id))
-      .where(eq(studentSkill.studentId, studentRecord.id)),
+      .where(eq(studentSkill.studentId, studentId)),
     db
       .select({ title: project.title, description: project.description })
       .from(project)
-      .where(eq(project.studentId, studentRecord.id)),
+      .where(eq(project.studentId, studentId)),
     db
       .select({ ocrRawText: studentResume.ocrRawText })
       .from(studentResume)
-      .where(eq(studentResume.studentId, studentRecord.id))
+      .where(eq(studentResume.studentId, studentId))
       .orderBy(desc(studentResume.uploadedAt))
       .limit(1),
     db
@@ -292,13 +327,15 @@ export async function getStudentJobDetail(jobId: number) {
       .from(application)
       .where(
         and(
-          eq(application.studentId, studentRecord.id),
+          eq(application.studentId, studentId),
           eq(application.jobId, jobId),
         ),
       ),
-    getStudentAcceptedPackageCtc(studentRecord.id),
+    getStudentAcceptedPackageCtc(studentId),
     getActivePlacementPolicy(),
   ]);
+
+  if (!jobRow[0]) return null;
 
   const semanticMatch = evaluateSemanticJobMatch({
     studentSkills: sSkills,
@@ -382,6 +419,12 @@ export async function getStudentJobDetail(jobId: number) {
     application: existingApps[0] ?? null,
     isExpired: new Date(jobRow[0].deadline).getTime() < Date.now(),
   };
+}
+
+export async function getStudentJobDetail(jobId: number) {
+  const { student: studentRecord } = await requireStudentContext();
+  if (!studentRecord) return null;
+  return fetchStudentJobDetailCached(jobId, studentRecord.id, studentRecord);
 }
 
 export async function applyToJob(jobId: number) {
